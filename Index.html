@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALL MODS BY ZANMODZ</title>
+
+    <style>
+        /* Variabel CSS untuk kemudahan */
+        :root {
+            --warna-dasar-ungu: #6c5ce7; /* Latar Belakang Utama */
+            --warna-teks-putih: #ffffff;
+            --warna-teks-abu: #cccccc;
+            --warna-hover: #a29bfe;
+            --lebar-kartu: 200px;
+            --warna-tab-aktif: #a29bfe; /* Warna baru untuk tab aktif */
+        }
+
+        /* RESET & Dasar */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--warna-dasar-ungu);
+            color: var(--warna-teks-putih);
+            line-height: 1.6;
+            padding-bottom: 50px;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background-color: rgba(0, 0, 0, 0.4);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            box-sizing: border-box;
+            z-index: 100;
+        }
+
+        .logo {
+            color: #ff0000;
+            font-size: 2em;
+            font-weight: bold;
+            letter-spacing: -1px;
+        }
+
+        .nav-menu a {
+            color: var(--warna-teks-putih);
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: var(--warna-hover);
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            padding-top: 100px;
+            padding-bottom: 50px;
+        }
+
+        /* SLIDER POPULER (Hero Section) */
+        .hero-slider {
+            height: 450px;
+            background: linear-gradient(rgba(0,0,0,0.6), var(--warna-dasar-ungu)), url('https://i.postimg.cc/DzDyZzwv/1760687231027.png') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            padding: 0 50px;
+            margin-bottom: 40px;
+        }
+
+        .hero-info h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .hero-info p {
+            max-width: 500px;
+            color: var(--warna-teks-abu);
+            margin-bottom: 20px;
+        }
+
+        .hero-info button {
+            padding: 10px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .hero-info .btn-play {
+            background-color: white;
+            color: black;
+            margin-right: 15px;
+        }
+
+        .hero-info .btn-more {
+            background-color: rgba(108, 92, 231, 0.7);
+            color: white;
+        }
+
+        /* --- STYLING UNTUK TAB NAVIGASI --- */
+        .tab-nav {
+            padding: 0 50px 20px 50px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .tab-button {
+            background: none;
+            border: none;
+            color: var(--warna-teks-abu);
+            padding: 10px 20px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: color 0.3s, border-bottom 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-button:hover {
+            color: var(--warna-teks-putih);
+        }
+
+        .tab-button.active {
+            color: var(--warna-teks-putih);
+            border-bottom: 3px solid var(--warna-tab-aktif);
+            font-weight: bold;
+        }
+        
+        /* --- STYLING UNTUK KONTEN TAB --- */
+        .tab-container {
+            padding-left: 50px;
+            padding-right: 50px;
+        }
+
+        .tab-content {
+            display: none;
+            padding-top: 20px;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* --- STYLING FAQ --- */
+        #faq-content {
+            padding: 30px;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            max-width: 600px;
+            margin: 20px auto 0;
+            text-align: center;
+        }
+        
+        #faq-content h2 {
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        .copyright {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            padding: 5px 0;
+            background-color: rgba(0, 0, 0, 0.2);
+            font-size: 0.8em;
+            color: var(--warna-teks-abu);
+        }
+
+        /* DAFTAR MOD (Rows) */
+        .film-row h2 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            display: block;
+            padding-left: 0;
+        }
+
+        /* PERUBAHAN UTAMA UNTUK GRID 4 KOLOM */
+        .film-list {
+            display: flex;
+            flex-wrap: wrap; /* Memastikan kartu turun ke baris baru */
+            gap: 15px;      /* Memberi jarak 15px antar kartu */
+            /* Menghilangkan properti scroll horizontal */
+            overflow-x: hidden; 
+            padding-bottom: 10px;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .film-list::-webkit-scrollbar {
+            display: none;
+        }
+
+        .film-card {
+            /* Perhitungan BARU untuk 4 kolom dengan gap 15px: 
+               (100% - 3*15px) / 4 = 25% - 11.25px */
+            width: calc(25% - 11.25px); 
+            height: calc((25vw - 11.25px) * 1.4); /* Ketinggian agar rasio gambar terjaga */
+            flex-shrink: 0; 
+            margin-right: 0; /* Dihapus karena sudah ada gap */
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 5px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+        /* AKHIR PERUBAHAN GRID */
+
+        .film-card:hover {
+            transform: scale(1.08);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.8);
+            z-index: 50;
+        }
+
+        .film-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* DETAIL MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 200;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #333;
+            padding: 30px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 600px;
+            color: white;
+            position: relative;
+            animation: fadeIn 0.5s;
+        }
+
+        .close-btn {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover,
+        .close-btn:focus {
+            color: white;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">ZANMODZ</div>
+        <nav class="nav-menu">
+            <a href="#" data-nav="home" id="nav-beranda">Beranda</a>
+            <a href="#" data-nav="allmods" id="nav-allmods">Semua Mod</a>
+            <a href="#" data-nav="faq" id="nav-faq">FAQ</a>
+        </nav>
+    </header>
+
+    <div class="main-content">
+        
+        <section class="hero-slider">
+            <div class="hero-info">
+                <h1>ALL MODS</h1>
+                <p>ALL MODS & HACK FOR ALL GAMES</p>
+                <button class="btn-play">Welcome Back</button>
+                <button class="btn-more">Informasi</button>
+            </div>
+        </section>
+
+        <div id="game-tab-nav-container">
+            <nav class="tab-nav">
+                <button class="tab-button active" data-tab="minecraft">Minecraft</button>
+                <button class="tab-button" data-tab="ml">Mobile Legends</button>
+                <button class="tab-button" data-tab="pubg">PUBG/FF</button>
+                <button class="tab-button" data-tab="stickwar">Stick War Legacy</button>
+                <button class="tab-button" data-tab="stickwarsaga">Stick War Saga</button>
+                <button class="tab-button" data-tab="subway">Subway Surfers</button>
+                <button class="tab-button" data-tab="talkingtom">Talking Tom 2</button>
+                <button class="tab-button" data-tab="other">Lainnya</button>
+            </nav>
+        </div>
+        
+        <div class="tab-container" id="content-area">
+            
+            <div id="minecraft" class="tab-content active">
+                 <section class="film-row">
+                    <h2>Mods Minecraft</h2>
+                    <div class="film-list" id="minecraft-row"></div>
+                </section>
+            </div>
+
+            <div id="ml" class="tab-content">
+                 <section class="film-row">
+                    <h2>Mods Mobile Legends</h2>
+                    <div class="film-list" id="ml-row"></div>
+                </section>
+            </div>
+            
+            <div id="pubg" class="tab-content">
+                 <section class="film-row">
+                    <h2>Mods PUBG/FF</h2>
+                    <div class="film-list" id="pubg-row"></div>
+                </section>
+            </div>
+            
+            <div id="stickwar" class="tab-content">
+                 <section class="film-row">
+                    <h2>Mods Stick War Legacy</h2>
+                    <div class="film-list" id="stickwar-row"></div>
+                </section>
+            </div>
+
+            <div id="stickwarsaga" class="tab-content">
+                 <section class="film-row">
+                    <h2>Mods Stick War Saga</h2>
+                    <div class="film-list" id="stickwarsaga-row"></div>
+                </section>
+            </div>
+
+            <div id="subway" class="tab-content">
+                 <section class="film-row">
+                    <h2>Mods Subway Surfers</h2>
+                    <div class="film-list" id="subway-row"></div>
+                </section>
+            </div>
+
+            <div id="talkingtom" class="tab-content">
+                 <section class="film-row">
+                    <h2>Mods Talking Tom 2</h2>
+                    <div class="film-list" id="talkingtom-row"></div>
+                </section>
+            </div>
+            
+            <div id="other" class="tab-content">
+                 <section class="film-row">
+                    <h2>Mods Lainnya</h2>
+                    <div class="film-list" id="other-row"></div>
+                </section>
+            </div>
+            
+            <div id="allmods-content" class="tab-content">
+                 <section class="film-row">
+                    <h2>Semua Daftar Mods</h2>
+                    <div class="film-list" id="all-mods-list"></div>
+                </section>
+            </div>
+
+            <div id="faq-content" class="tab-content">
+                 <h2>Informasi Website ZANMODZ</h2>
+                 <p>Website ini dibuat dan dikelola oleh **ZanModz**.</p>
+                 <p>Tujuan: Menyediakan akses mudah ke berbagai mod dan hack game.</p>
+                 <p>Tanggal Pembuatan Website: **17 Oktober 2025** (Contoh Tanggal)</p>
+                 <p>Hubungi kami untuk pertanyaan atau permintaan mod.</p>
+            </div>
+            
+        </div>
+        
+    </div>
+
+    <div id="filmModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="modal-title"></h2>
+            <p id="modal-desc"></p>
+            <p><strong>Versi:</strong> <span id="modal-year"></span></p>
+            <p><strong>Status:</strong> <span id="modal-rating"></span></p>
+            <button class="btn-play" style="margin-top: 18px;" id="modal-download-btn">Download APP</button>
+        </div>
+    </div>
+    
+    <div class="copyright">
+        @Copyright by ZanModz
+    </div>
+
+
+    <script>
+        // URL PLACEHOLDER GAMBAR UNTUK GAME BARU
+        const placeholderImages = {
+            ml: "https://picsum.photos/200/280?sig=ml",
+            pubg: "https://picsum.photos/200/280?sig=pubg",
+            stickwar: "https://picsum.photos/200/280?sig=swl",
+            stickwarsaga: "https://picsum.photos/200/280?sig=sws",
+            subway: "https://picsum.photos/200/280?sig=subway",
+            talkingtom: "https://picsum.photos/200/280?sig=tom",
+            other: "https://picsum.photos/200/280?sig=other",
+        };
+
+        // LINK PLACEHOLDER - SILAKAN UBAH INI NANTI
+        const defaultDownloadLink = "https://placeholder.link/for/zanmodz/download";
+        
+        // Data MODS DUMMY (Diperluas dengan link download)
+        const modsData = {
+            minecraft: [
+                // GAMBAR MINECRAFT YANG TIDAK BOLEH DIUBAH
+                { id: 1, title: "Simple X-Ray Mod", year: "1.21.94", rating: "Stable", desc: "Mods X-Ray sederhana dan keren, pelanggan sangat menyukai ini.", image: "https://i.postimg.cc/DzDyZzwv/1760687231027.png", downloadLink: "https://www.mediafire.com/file/1i309it4o9dpibe/M%C4%B1necraft-1-21-94-DarkW%C4%B1ther.apk/file" },
+                { id: 2, title: "UNLOCK ALL SKINS", year: "1.21.111", rating: "6.7", desc: "PAKAI SKINS KESUKAAN KAMU GUNAKAN MINECRAFT MODS INI", image: "https://i.postimg.cc/SKS0LbjT/1760688479191.png", downloadLink: "https://www.mediafire.com/file/slw7twn57fwxjvk/minecraft+mod+menu+1.21.111.1+raxze.apk.zip/file" },
+                { id: 3, title: "No Clip Mod", year: "1.21.130", rating: "Stable", desc: "Memungkinkan Anda berjalan menembus dinding dan blok.", image: "https://i.postimg.cc/vZqRvS9D/1760688756529.png", downloadLink: "https://getmodsapk.com/minecraft-mod-free-apk/download/242828/" },
+                // Mod Minecraft tambahan
+                { id: 13, title: "Kits Mod 1", year: "1.20.40", rating: "Stable", desc: "Kits Mod v1. Kumpulan item lengkap.", image: "https://picsum.photos/200/280?random=13", downloadLink: defaultDownloadLink },
+                { id: 14, title: "Kits Mod 2", year: "1.20.40", rating: "Stable", desc: "Kits Mod v2. Kumpulan item lengkap.", image: "https://picsum.photos/200/280?random=14", downloadLink: defaultDownloadLink },
+                { id: 15, title: "Kits Mod 3", year: "1.20.40", rating: "Stable", desc: "Kits Mod v3. Kumpulan item lengkap.", image: "https://picsum.photos/200/280?random=15", downloadLink: defaultDownloadLink },
+                { id: 16, title: "Kits Mod 4", year: "1.20.40", rating: "Stable", desc: "Kits Mod v4. Kumpulan item lengkap.", image: "https://picsum.photos/200/280?random=16", downloadLink: defaultDownloadLink },
+                { id: 17, title: "Kits Mod 5", year: "1.20.40", rating: "Stable", desc: "Kits Mod v5. Kumpulan item lengkap.", image: "https://picsum.photos/200/280?random=17", downloadLink: defaultDownloadLink },
+            ],
+            ml: [
+                { id: 4, title: "Map Hack V5.0", year: "Latest", rating: "Working", desc: "Lihat semua posisi musuh di map, mudah digunakan.", image: placeholderImages.ml, downloadLink: "https://linkmods.ml.maphack.com" },
+                { id: 5, title: "Unlimited Gold Mod", year: "Latest", rating: "Risk High", desc: "Gold tak terbatas untuk membeli semua item di game.", image: placeholderImages.ml, downloadLink: "https://linkmods.ml.gold.com" },
+            ],
+            pubg: [
+                { id: 6, title: "Aimbot Pro", year: "v1.3", rating: "Stable", desc: "Otomatis mengunci target ke kepala musuh. Sangat efektif!", image: placeholderImages.pubg, downloadLink: "https://linkmods.pubg.aimbot.com" },
+                { id: 7, title: "Wallhack Vision", year: "v2.1", rating: "Working", desc: "Melihat musuh menembus tembok dan bangunan.", image: placeholderImages.pubg, downloadLink: "https://linkmods.pubg.wallhack.com" },
+            ],
+            stickwar: [
+                { id: 9, title: "SWL Unlimited Gems", year: "2024", rating: "Stable", desc: "Gems tak terbatas untuk membeli pasukan dan upgrade.", image: placeholderImages.stickwar, downloadLink: "https://www.mediafire.com/file/tdj207qculo6o2e/stick-war-legacy-modd_2025.1.140-LMHAPKSX.COM.apk/file" },
+            ],
+            stickwarsaga: [
+                { id: 10, title: "SWS Unlimited Mana", year: "2024", rating: "Stable", desc: "Mana tak terbatas untuk mantra instan.", image: placeholderImages.stickwarsaga, downloadLink: "https://linkmods.sws.mana.com" },
+            ],
+            subway: [
+                { id: 11, title: "Subway Infinite Coin", year: "2024", rating: "Working", desc: "Koin dan kunci tak terbatas untuk membuka semua karakter.", image: placeholderImages.subway, downloadLink: "https://linkmods.subway.coin.com" },
+            ],
+            talkingtom: [
+                { id: 12, title: "Tom Money Hack", year: "2024", rating: "Working", desc: "Koin tak terbatas untuk Tom.", image: placeholderImages.talkingtom, downloadLink: "https://linkmods.tom2.money.com" },
+            ],
+            other: [
+                { id: 8, title: "COC Unlimited Gems", year: "2024", rating: "Experimental", desc: "Mod server pribadi untuk Clash of Clans dengan Gems tak terbatas.", image: placeholderImages.other, downloadLink: "https://linkmods.coc.gems.com" },
+            ]
+        };
+
+        // Kumpulkan semua data mod menjadi satu array
+        const allModsArray = Object.values(modsData).flat();
+
+        // Ambil semua elemen DOM yang diperlukan
+        const rows = {
+            minecraft: document.getElementById('minecraft-row'),
+            ml: document.getElementById('ml-row'),
+            pubg: document.getElementById('pubg-row'),
+            stickwar: document.getElementById('stickwar-row'),
+            stickwarsaga: document.getElementById('stickwarsaga-row'),
+            subway: document.getElementById('subway-row'),
+            talkingtom: document.getElementById('talkingtom-row'),
+            other: document.getElementById('other-row'),
+        };
+        const allModsList = document.getElementById('all-mods-list');
+        const modal = document.getElementById('filmModal');
+        const closeModal = document.querySelector('.close-btn');
+        const downloadBtn = document.getElementById('modal-download-btn'); // BARU: Tombol Download
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const navLinks = document.querySelectorAll('.nav-menu a');
+        const gameTabNavContainer = document.getElementById('game-tab-nav-container');
+
+        // Fungsi untuk membuat kartu MOD
+        function createModCard(mod, container) {
+            const card = document.createElement('div');
+            card.className = 'film-card';
+            card.setAttribute('data-id', mod.id);
+            // Tambahkan data link ke kartu untuk diambil oleh JS
+            card.setAttribute('data-link', mod.downloadLink); 
+            
+            const img = document.createElement('img');
+            img.src = mod.image;
+            img.alt = mod.title;
+
+            card.appendChild(img);
+            container.appendChild(card);
+
+            // Menambahkan event listener untuk menampilkan modal detail
+            card.addEventListener('click', () => showModDetail(mod));
+        }
+
+        // Fungsi untuk menampilkan modal detail MOD
+        function showModDetail(mod) {
+            document.getElementById('modal-title').textContent = mod.title;
+            document.getElementById('modal-desc').textContent = mod.desc;
+            document.getElementById('modal-year').textContent = mod.year; 
+            document.getElementById('modal-rating').textContent = mod.rating;
+            
+            // BARU: Set link download pada tombol
+            downloadBtn.onclick = function() {
+                window.open(mod.downloadLink, '_blank');
+            };
+
+            modal.style.display = 'flex';
+        }
+        
+        // Fungsi Utama untuk Mengubah Tampilan Konten
+        function switchView(viewName) {
+            // 1. Sembunyikan semua konten utama
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // 2. Nonaktifkan semua link navigasi header
+            navLinks.forEach(link => {
+                link.style.color = 'var(--warna-teks-putih)';
+            });
+
+            // 3. Logika Tampilan
+            if (viewName === 'home') {
+                // Tampilkan Navigasi Tab Game
+                gameTabNavContainer.style.display = 'block'; 
+                
+                // Aktifkan tab game default (Minecraft)
+                document.getElementById('minecraft').classList.add('active');
+                document.querySelector('.tab-button[data-tab="minecraft"]').classList.add('active');
+
+            } else if (viewName === 'allmods') {
+                // Sembunyikan Navigasi Tab Game
+                gameTabNavContainer.style.display = 'none'; 
+                
+                // Tampilkan Konten Semua Mod
+                document.getElementById('allmods-content').classList.add('active');
+
+            } else if (viewName === 'faq') {
+                // Sembunyikan Navigasi Tab Game
+                gameTabNavContainer.style.display = 'none'; 
+                
+                // Tampilkan Konten FAQ
+                document.getElementById('faq-content').classList.add('active');
+            }
+            
+            // 4. Aktifkan link di header
+            const activeLink = document.querySelector(`[data-nav="${viewName}"]`);
+            if (activeLink) {
+                activeLink.style.color = 'var(--warna-hover)';
+            }
+
+            // 5. Gulir ke atas
+            window.scrollTo(0, 0);
+        }
+
+        // Fungsi untuk Beralih Tab Game (Dipanggil saat klik tab button)
+        function switchGameTab(tabName) {
+            // 1. Sembunyikan semua tab game konten
+            document.querySelectorAll('.tab-content:not(#allmods-content):not(#faq-content)').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // 2. Nonaktifkan semua tombol tab
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // 3. Tampilkan konten dan aktifkan tombol yang sesuai
+            const activeContent = document.getElementById(tabName);
+            const activeButton = document.querySelector(`.tab-button[data-tab="${tabName}"]`);
+            
+            if (activeContent) activeContent.classList.add('active');
+            if (activeButton) activeButton.classList.add('active');
+        }
+        
+        // --- INIALISASI ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Isi semua baris mod dengan data yang sesuai
+            Object.keys(modsData).forEach(key => {
+                modsData[key].forEach(mod => createModCard(mod, rows[key]));
+            });
+            
+            // Isi Daftar Semua Mod
+            allModsArray.forEach(mod => createModCard(mod, allModsList));
+            
+            // Atur event listener untuk Navigasi Header
+            navLinks.forEach(link => {
+                link.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    const view = event.target.getAttribute('data-nav');
+                    switchView(view);
+                });
+            });
+
+            // Atur event listener untuk Tombol Tab Game
+            tabButtons.forEach(button => {
+                button.addEventListener('click', (event) => {
+                    const tabName = event.target.getAttribute('data-tab');
+                    switchGameTab(tabName);
+                });
+            });
+            
+            // Atur tampilan awal ke "Beranda" (Home/Tab Game Default)
+            switchView('home'); 
+            switchGameTab('minecraft'); // Aktifkan tab Minecraft sebagai default awal
+        });
+
+
+        // Event listener untuk tombol tutup modal
+        closeModal.onclick = function() {
+            modal.style.display = 'none';
+        }
+
+        // Tutup modal jika mengklik di luar modal
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
